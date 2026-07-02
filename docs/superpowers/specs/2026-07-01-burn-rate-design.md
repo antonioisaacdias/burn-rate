@@ -59,6 +59,29 @@ graph TD
 - **Coeficientes em arquivos de dados** (JSON/TRES), não em código.
 - **Núcleo em GDScript puro (`RefCounted`), sem nós de cena e sem importar UI** — roda headless.
 
+## Mecânica: bolhas de tecnologia
+
+Motor de ciclo do mundo e principal decisão-sob-incerteza do jogo. Tudo determinístico/seedado; o LLM só batiza e narra.
+
+**Ciclo de vida (camada Mundo).** Periodicamente o mundo gera uma *tech wave* com nome satírico (worldgen/LLM). Cada bolha nasce com uma variável oculta `substância` (0-100), sorteada com a seed: alta = vinga (vira segmento permanente do mercado); baixa = colapsa. O jogador nunca vê o número — só sinais ruidosos.
+
+**Fases visíveis** (modelo: hype cycle):
+
+1. **Emergência** — nota de rodapé no feed. Adotar é barato, risco máximo.
+2. **Hype** — investidores cobram "estratégia de X", concorrentes anunciam, salário de especialista triplica no pool de talento.
+3. **Pico** — FOMO mecânico: não ter X custa reputação; ter X infla receita artificialmente (receita-de-bolha contabilizada separada por baixo).
+4. **Resolução** — colapsa (receita-de-bolha evapora, writeoff, demissões, moral; o mundo ganha cicatriz e fica cético com bolhas parecidas) ou vinga (segmento permanente; early adopters têm vantagem estrutural, retardatários pagam caro).
+
+**Decisões do jogador (camada Empresa)** — dosagem, não binário:
+
+- **Ignorar**: zero custo agora; risco de atraso estrutural + arranhão de reputação no pico.
+- **Explorar** (squad pequeno): hedge — rouba produtividade do produto principal, compra opção de escalar.
+- **All-in / pivotar**: aposta a empresa; liderança se vingar, provável game over se colapsar.
+
+**Sinais ruidosos** (onde mora a skill): o que concorrentes fazem de verdade (contratam vs. só anunciam), qualidade dos clientes early (pagantes reais vs. pilotos), opinião dos funcionários-chave conforme traits (cético "alérgico a hype" vs. entusiasta), relatórios de analistas compráveis (caros, às vezes errados). Sinais são amostras enviesadas da substância; informação melhora com dinheiro e gente boa, nunca vira certeza.
+
+**Comédia embutida**: nomes das bolhas, manchetes do feed escalando em absurdo, doença corporativa "FOMO Agudo" no pico, colapso narrado pelo LLM como necrológio de imprensa.
+
 ## Sistema de eventos
 
 Estrutura única para os dois trilhos:
@@ -120,7 +143,7 @@ Segue `homelab-docs/playbooks/app-repo-bootstrap.md` com adaptações consciente
 
 ## Escopo — fases
 
-1. **MVP-0 (headless)**: motor das 3 camadas + DRE + ~20 eventos fixos, coberto por testes. Zero UI. É aqui que o jogo se prova divertido ou não.
+1. **MVP-0 (headless)**: motor das 3 camadas + DRE + ciclo de bolhas (com nomes de placeholder) + ~20 eventos fixos, coberto por testes. Zero UI. É aqui que o jogo se prova divertido ou não.
 2. **MVP-1 (jogável)**: UI mínima em Godot — briefing, 4-5 decisões de alocação, resolução, cartas de evento, game over. Sem LLM. Funcionários-chave já nomeados com traits (gerados por tabelas procedurais).
 3. **MVP-2 (vivo)**: worldgen + narração via Ollama (incluindo o feed de humor ambiente), baralho expandido, dilemas gerados por LLM, escritório vivo com personagens e sight gags.
 
