@@ -13,6 +13,16 @@ Simulador infinito de empresa de tecnologia/software. O jogador é fundador/CEO 
 2. **Mundo procedural único por partida** — seed + geração via LLM local tornam cada mundo diferente.
 3. **Sobrevivência permanente** — o mundo é cíclico e hostil; nenhuma posição é segura; quebrar faz parte do jogo.
 4. **Simulação determinística, IA por cima** — o núcleo é balanceável e testável; o LLM enriquece, nunca decide mecânica sozinho nem é dependência.
+5. **Comédia como identidade** — sátira da cultura tech no conteúdo do jogo, não como decoração (referências: série Two Point, tom da série *Silicon Valley*).
+
+## Tom e comédia
+
+Lições da série Two Point (Hospital/Campus), The Sims e Stardew Valley:
+
+- **Os substantivos do jogo são as piadas**: segmentos de mercado satíricos ("Uber para X"), doenças corporativas como condições mecânicas visíveis ("Overdose de Reunião", "Intoxicação por Buzzword", "Síndrome do Pivô Crônico"), investidores caricatos, concorrentes com nomes ridículos. O baralho fixo e o worldgen do LLM nascem cômicos.
+- **Canal de humor ambiente**: feed estilo Slack/news ticker com manchetes absurdas geradas pelo trilho de narração LLM — o jogo comenta a si mesmo enquanto o jogador decide (equivalente do tannoy/Two Point Radio).
+- **Gente visível > números**: funcionários-chave são personagens nomeados com traits e quirks (gerados no worldgen), que protagonizam eventos e aparecem nas cartas. A moral agregada continua existindo por baixo, mas o jogador se apega a pessoas, não a médias.
+- **Sistemas profundos sob pele leve**: dados ricos (DRE completo, históricos) disponíveis mas opcionais — a superfície é acessível e engraçada, a profundidade está a um clique.
 
 ## Plataforma e stack
 
@@ -81,10 +91,10 @@ Evento {
 
 ## Apresentação
 
-"Mesa de comando estilizada" — nem painel administrativo, nem arte pesada:
+"Escritório vivo simples" — nem painel administrativo, nem arte pesada:
 
-- Cena principal: escritório abstrato/estilizado como hub; elementos clicáveis levam às telas (financeiro, pessoas, produto, mercado, mundo). Visual vetorial/flat.
-- Game feel barato: tweens (números rolando, cartas com peso), som de papel/carimbo/notificação, screen shake sutil em crise.
+- Cena principal: o escritório como hub, com **personagens vetoriais simples circulando, balões de emoção e sight gags baratos** (dev dormindo no teclado, pilha de café crescendo com o crunch). Não é simulação espacial — é teatro do estado interno (moral, carga, caos). Elementos clicáveis levam às telas (financeiro, pessoas, produto, mercado, mundo).
+- Game feel barato: tweens (números rolando, cartas com peso), som de papel/carimbo/notificação, screen shake sutil em crise. Juice amplifica, não substitui o loop — a diversão se prova no MVP-0 headless.
 - Eventos como cartas físicas caindo na mesa; urgentes travam a tela com tarja vermelha.
 - Gráficos de linha/barra nativos (`Line2D`/draw) para receita, caixa, moral — histórico visível.
 
@@ -111,7 +121,7 @@ Segue `homelab-docs/playbooks/app-repo-bootstrap.md` com adaptações consciente
 ## Escopo — fases
 
 1. **MVP-0 (headless)**: motor das 3 camadas + DRE + ~20 eventos fixos, coberto por testes. Zero UI. É aqui que o jogo se prova divertido ou não.
-2. **MVP-1 (jogável)**: UI mínima em Godot — briefing, 4-5 decisões de alocação, resolução, cartas de evento, game over. Sem LLM.
-3. **MVP-2 (vivo)**: worldgen + narração via Ollama, baralho expandido, dilemas gerados por LLM.
+2. **MVP-1 (jogável)**: UI mínima em Godot — briefing, 4-5 decisões de alocação, resolução, cartas de evento, game over. Sem LLM. Funcionários-chave já nomeados com traits (gerados por tabelas procedurais).
+3. **MVP-2 (vivo)**: worldgen + narração via Ollama (incluindo o feed de humor ambiente), baralho expandido, dilemas gerados por LLM, escritório vivo com personagens e sight gags.
 
 Fora de escopo (por ora): multiplayer, mobile, personagens conversacionais (chat com NPCs), múltiplos ramos além de tecnologia/software.
