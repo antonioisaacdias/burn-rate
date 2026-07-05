@@ -58,6 +58,9 @@ func tick(alloc: Dictionary, decisions: Dictionary, ctx: Dictionary) -> Dictiona
 	_update_bubble_exposure(ctx)
 	var dre := _resolve_finances(decisions, ctx)
 	_check_survival(ctx)
+	dre["cash"] = cash
+	if dre["profit"] < 0.0:
+		dre["runway"] = maxf(cash / -dre["profit"], 0.0)
 	return dre
 
 

@@ -123,3 +123,14 @@ func test_emergency_debt_saves_when_funding_open() -> void:
 	c.tick(_alloc(), _decisions({"marketing_spend": 500.0}), _ctx({"funding_availability": 0.9}))
 	assert_true(c.alive)
 	assert_gt(c.debt, 0.0)
+
+
+func test_rescue_turn_reports_post_rescue_cash() -> void:
+	var c := Company.new(balance)
+	c.cash = 1.0
+	var dre := c.tick(
+		_alloc(), _decisions({"marketing_spend": 500.0}), _ctx({"funding_availability": 0.9})
+	)
+	assert_true(c.alive)
+	assert_eq(dre["cash"], c.cash)
+	assert_gte(dre["cash"], 0.0)
