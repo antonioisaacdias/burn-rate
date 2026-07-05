@@ -1,0 +1,63 @@
+[
+  {"id": "crunch_burnout", "urgency": "urgent", "title": "Overdose de Reunião", "text": "O time está com 6h diárias de reunião e a moral desabou.", "trigger": [{"path": "company.morale", "op": "<", "value": 40.0}], "options": [
+    {"label": "Cancelar todas as reuniões por um mês", "effects": [{"target": "company.morale", "amount": 8.0}], "delayed": [{"turns": 2, "effects": [{"target": "company.product_quality", "amount": -5.0}]}]},
+    {"label": "Contratar um Chief Meeting Officer", "effects": [{"target": "company.cash", "amount": -40.0}, {"target": "company.morale", "amount": 3.0}], "delayed": []}]},
+  {"id": "dev_poached", "urgency": "urgent", "title": "Dev estrela recebeu proposta", "text": "Sua melhor dev recebeu proposta do concorrente pagando o dobro.", "trigger": [{"path": "market.salary_index", "op": ">", "value": 1.1}], "options": [
+    {"label": "Cobrir a oferta", "effects": [{"target": "company.cash", "amount": -60.0}, {"target": "company.morale", "amount": 4.0}], "delayed": []},
+    {"label": "Desejar boa sorte", "effects": [{"target": "company.headcount", "amount": -1.0}, {"target": "company.morale", "amount": -8.0}], "delayed": []}]},
+  {"id": "servers_down", "urgency": "urgent", "title": "Caiu tudo", "text": "O deploy de sexta-feira derrubou a produção no sábado.", "trigger": [{"path": "company.tech_debt", "op": ">", "value": 60.0}], "options": [
+    {"label": "War room o fim de semana inteiro", "effects": [{"target": "company.morale", "amount": -10.0}, {"target": "company.reputation", "amount": -3.0}], "delayed": []},
+    {"label": "Aceitar o downtime e dormir", "effects": [{"target": "company.customers", "amount": -15.0}, {"target": "company.reputation", "amount": -8.0}], "delayed": []}]},
+  {"id": "viral_post", "urgency": "normal", "title": "Post viralizou", "text": "Um thread sobre sua cultura de trabalho viralizou (pra bem).", "trigger": [{"path": "company.morale", "op": ">", "value": 75.0}], "options": [
+    {"label": "Surfar a onda com campanha", "effects": [{"target": "company.cash", "amount": -20.0}, {"target": "company.customers", "amount": 20.0}], "delayed": []},
+    {"label": "Seguir trabalhando", "effects": [{"target": "company.reputation", "amount": 5.0}], "delayed": []}]},
+  {"id": "data_leak", "urgency": "urgent", "title": "Vazou", "text": "Um bucket público expôs dados de clientes.", "trigger": [{"path": "company.tech_debt", "op": ">", "value": 70.0}], "options": [
+    {"label": "Divulgar e indenizar", "effects": [{"target": "company.cash", "amount": -80.0}, {"target": "company.reputation", "amount": 5.0}], "delayed": []},
+    {"label": "Abafar", "effects": [], "delayed": [{"turns": 3, "effects": [{"target": "company.reputation", "amount": -20.0}, {"target": "company.customers", "amount": -25.0}]}]}]},
+  {"id": "regulation_audit", "urgency": "normal", "title": "Auditoria surpresa", "text": "O órgão regulador quer ver seus controles de dados.", "trigger": [{"path": "world.regulation", "op": ">", "value": 0.5}], "options": [
+    {"label": "Contratar consultoria de compliance", "effects": [{"target": "company.cash", "amount": -50.0}], "delayed": []},
+    {"label": "Improvisar com o que tem", "effects": [], "delayed": [{"turns": 2, "effects": [{"target": "company.cash", "amount": -100.0}]}]}]},
+  {"id": "investor_pressure", "urgency": "normal", "title": "Investidor quer crescimento", "text": "O board quer dobrar a receita, custe o que custar.", "trigger": [{"path": "company.cash", "op": "<", "value": 300.0}], "options": [
+    {"label": "Prometer e queimar caixa em marketing", "effects": [{"target": "company.cash", "amount": -60.0}, {"target": "company.customers", "amount": 25.0}], "delayed": []},
+    {"label": "Bancar o sustentável", "effects": [{"target": "company.reputation", "amount": -5.0}, {"target": "company.morale", "amount": 5.0}], "delayed": []}]},
+  {"id": "coffee_machine", "urgency": "normal", "title": "A máquina de café quebrou", "text": "A produtividade nacional está ameaçada.", "trigger": [{"path": "company.morale", "op": "<", "value": 60.0}], "options": [
+    {"label": "Comprar a máquina italiana", "effects": [{"target": "company.cash", "amount": -15.0}, {"target": "company.morale", "amount": 6.0}], "delayed": []},
+    {"label": "Café solúvel resolve", "effects": [{"target": "company.morale", "amount": -4.0}], "delayed": []}]},
+  {"id": "buzzword_conf", "urgency": "normal", "title": "Convite pra conferência", "text": "Te chamaram pra keynote da BuzzwordConf.", "trigger": [{"path": "company.reputation", "op": ">", "value": 60.0}], "options": [
+    {"label": "Aceitar e fazer barulho", "effects": [{"target": "company.cash", "amount": -10.0}, {"target": "company.reputation", "amount": 8.0}], "delayed": []},
+    {"label": "Recusar educadamente", "effects": [], "delayed": []}]},
+  {"id": "acquihire_offer", "urgency": "urgent", "title": "Oferta de acqui-hire", "text": "Uma big tech quer comprar seu time (e enterrar seu produto).", "trigger": [{"path": "company.runway", "op": "<", "value": 6.0}], "options": [
+    {"label": "Recusar e apertar o cinto", "effects": [{"target": "company.morale", "amount": -5.0}], "delayed": []},
+    {"label": "Negociar caro só pra ganhar tempo", "effects": [{"target": "company.reputation", "amount": -3.0}, {"target": "company.cash", "amount": 30.0}], "delayed": []}]},
+  {"id": "currency_spike", "urgency": "normal", "title": "Dólar disparou", "text": "Sua fatura de cloud dobrou da noite pro dia.", "trigger": [{"path": "world.inflation", "op": ">", "value": 0.08}], "options": [
+    {"label": "Migrar pra provedor nacional", "effects": [{"target": "company.cash", "amount": -30.0}], "delayed": [{"turns": 2, "effects": [{"target": "company.tech_debt", "amount": 10.0}]}]},
+    {"label": "Absorver o custo", "effects": [{"target": "company.cash", "amount": -50.0}], "delayed": []}]},
+  {"id": "oss_drama", "urgency": "normal", "title": "Drama open source", "text": "A lib que sustenta seu produto trocou de licença num tweet.", "trigger": [{"path": "company.tech_debt", "op": ">", "value": 40.0}], "options": [
+    {"label": "Fork interno e manter", "effects": [{"target": "company.tech_debt", "amount": 12.0}], "delayed": []},
+    {"label": "Pagar a licença comercial", "effects": [{"target": "company.cash", "amount": -35.0}], "delayed": []}]},
+  {"id": "debt_reckoning", "urgency": "normal", "title": "Acerto de contas técnico", "text": "O CTO propõe parar tudo por um mês e pagar dívida técnica.", "trigger": [{"path": "company.tech_debt", "op": ">", "value": 55.0}], "options": [
+    {"label": "Aprovar o mutirão", "effects": [{"target": "company.tech_debt", "amount": -20.0}, {"target": "company.customers", "amount": -5.0}], "delayed": []},
+    {"label": "Feature primeiro, sempre", "effects": [{"target": "company.tech_debt", "amount": 8.0}, {"target": "company.morale", "amount": -5.0}], "delayed": []}]},
+  {"id": "hiring_bar", "urgency": "normal", "title": "Vaga aberta há 4 meses", "text": "O bar de contratação está alto demais ou o salário baixo demais.", "trigger": [{"path": "market.salary_index", "op": ">", "value": 1.2}], "options": [
+    {"label": "Subir a faixa salarial", "effects": [{"target": "company.cash", "amount": -25.0}, {"target": "company.headcount", "amount": 1.0}], "delayed": []},
+    {"label": "Baixar o bar", "effects": [{"target": "company.headcount", "amount": 1.0}], "delayed": [{"turns": 3, "effects": [{"target": "company.product_quality", "amount": -8.0}]}]}]},
+  {"id": "remote_war", "urgency": "normal", "title": "Guerra do presencial", "text": "Metade do time ameaça sair se voltar ao escritório; a outra metade odeia remoto.", "trigger": [{"path": "company.morale", "op": "<", "value": 55.0}], "options": [
+    {"label": "Híbrido diplomático", "effects": [{"target": "company.morale", "amount": 3.0}], "delayed": []},
+    {"label": "Todo mundo presencial", "effects": [{"target": "company.morale", "amount": -10.0}, {"target": "company.headcount", "amount": -1.0}], "delayed": []},
+    {"label": "Full remote e fecha o escritório", "effects": [{"target": "company.cash", "amount": 20.0}, {"target": "company.morale", "amount": -3.0}], "delayed": []}]},
+  {"id": "pivot_pressure", "urgency": "normal", "title": "Síndrome do Pivô Crônico", "text": "Um advisor jura que seu verdadeiro mercado é outro.", "trigger": [{"path": "company.customers", "op": "<", "value": 40.0}], "options": [
+    {"label": "Pivotar o posicionamento", "effects": [{"target": "company.customers", "amount": -10.0}], "delayed": [{"turns": 3, "effects": [{"target": "company.customers", "amount": 25.0}]}]},
+    {"label": "Manter o rumo", "effects": [{"target": "company.morale", "amount": 2.0}], "delayed": []}]},
+  {"id": "layoff_rumors", "urgency": "urgent", "title": "Boato de demissão em massa", "text": "Um print de planilha vazou no grupo do café.", "trigger": [{"path": "company.runway", "op": "<", "value": 8.0}], "options": [
+    {"label": "All-hands transparente com números", "effects": [{"target": "company.morale", "amount": 5.0}, {"target": "company.reputation", "amount": 2.0}], "delayed": []},
+    {"label": "Negar tudo", "effects": [{"target": "company.morale", "amount": -3.0}], "delayed": [{"turns": 2, "effects": [{"target": "company.morale", "amount": -10.0}]}]}]},
+  {"id": "fomo_board", "urgency": "urgent", "title": "FOMO Agudo no board", "text": "O board pergunta pela terceira vez qual é a sua estratégia pra bolha do momento.", "trigger": [{"path": "bubble.phase", "op": ">", "value": 1.5}], "options": [
+    {"label": "Apresentar um deck de visão (vazio)", "effects": [{"target": "company.reputation", "amount": 4.0}], "delayed": [{"turns": 2, "effects": [{"target": "company.reputation", "amount": -6.0}]}]},
+    {"label": "Dizer a verdade: estamos avaliando", "effects": [{"target": "company.reputation", "amount": -2.0}], "delayed": []}]},
+  {"id": "big_client", "urgency": "normal", "title": "Cliente-baleia exige feature", "text": "Seu maior cliente quer uma feature que só serve pra ele.", "trigger": [{"path": "company.customers", "op": ">", "value": 60.0}], "options": [
+    {"label": "Construir a feature sob medida", "effects": [{"target": "company.cash", "amount": 40.0}, {"target": "company.tech_debt", "amount": 10.0}], "delayed": []},
+    {"label": "Recusar e manter o roadmap", "effects": [{"target": "company.customers", "amount": -8.0}, {"target": "company.product_quality", "amount": 4.0}], "delayed": []}]},
+  {"id": "intern_hero", "urgency": "normal", "title": "O estagiário salvou a release", "text": "Ninguém sabe como, mas o estagiário consertou o bug de 3 semanas.", "trigger": [{"path": "company.product_quality", "op": "<", "value": 45.0}], "options": [
+    {"label": "Efetivar com aumento", "effects": [{"target": "company.cash", "amount": -15.0}, {"target": "company.morale", "amount": 6.0}, {"target": "company.product_quality", "amount": 5.0}], "delayed": []},
+    {"label": "Um voucher de pizza", "effects": [{"target": "company.morale", "amount": -4.0}, {"target": "company.product_quality", "amount": 5.0}], "delayed": []}]}
+]
