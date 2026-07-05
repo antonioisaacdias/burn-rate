@@ -1,0 +1,36 @@
+{
+  "world": {
+    "interest_base": 0.08, "interest_amp": 0.05,
+    "inflation_base": 0.05, "inflation_amp": 0.04,
+    "regulation_base": 0.2, "regulation_drift": 0.02,
+    "cycle_period": 48, "noise": 0.005, "compliance_scale": 30.0
+  },
+  "market": {
+    "base_growth": 0.02, "interest_drag": 2.0,
+    "competitor_count": 6, "bubble_salary_bonus": 0.3,
+    "competitor_names": ["Synergly", "Disruptr", "Quantumly", "Hustlr", "Blockchainz", "Scalezilla"]
+  },
+  "company": {
+    "start_cash": 500.0, "start_headcount": 5, "start_salary": 10.0,
+    "start_morale": 70.0, "start_seniority": 50.0, "start_quality": 50.0,
+    "start_tech_debt": 20.0, "start_reputation": 50.0,
+    "start_customers": 50.0, "start_price": 1.0,
+    "morale_salary_w": 8.0, "morale_regression": 0.1, "fire_morale_hit": 15.0,
+    "seniority_drift": 0.1, "quality_rate": 6.0, "quality_decay": 1.0,
+    "debt_growth": 2.0, "debt_paydown": 4.0,
+    "base_churn": 0.05, "marketing_eff": 0.8, "infra_unit": 0.15,
+    "fomo_rep_hit": 1.5, "bubble_growth_explore": 0.02, "bubble_growth_all_in": 0.08,
+    "explore_focus_cost": 0.15, "all_in_focus_cost": 0.5,
+    "bubble_collapse_morale_explore": 5.0, "bubble_collapse_morale_all_in": 25.0,
+    "bubble_collapse_writeoff_ratio": 0.3, "emergency_funding_min": 0.4
+  },
+  "bubble": {
+    "spawn_chance": 0.06, "phase_durations": [4, 6, 3],
+    "viability_threshold": 55.0, "signal_noise": 40.0
+  },
+  "event_limits": {
+    "company.cash": 200.0, "company.morale": 25.0, "company.reputation": 20.0,
+    "company.product_quality": 20.0, "company.tech_debt": 25.0,
+    "company.customers": 30.0, "company.headcount": 3.0
+  }
+}
