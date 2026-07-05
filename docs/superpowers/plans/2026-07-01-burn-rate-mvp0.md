@@ -16,7 +16,7 @@
 
 **Files:** nenhum no repo (instalação user-local).
 
-- [ ] **Step 1: Instalar Godot 4.5 headless em ~/.local/bin**
+- [x] **Step 1: Instalar Godot 4.5 headless em ~/.local/bin**
 
 ```bash
 cd /tmp/claude-1000/-home-odin/*/scratchpad 2>/dev/null || cd /tmp
@@ -30,7 +30,7 @@ godot --version
 
 Expected: `4.5.stable.official...`. Se o download der 404, listar releases com `curl -s https://api.github.com/repos/godotengine/godot/releases | grep -o '"tag_name": "[^"]*'` e usar a 4.x estável mais recente (ajustar `config/features` na Task 1 pra casar).
 
-- [ ] **Step 2: Instalar gdtoolkit**
+- [x] **Step 2: Instalar gdtoolkit**
 
 ```bash
 pipx install "gdtoolkit==4.*" || pip install --user "gdtoolkit==4.*"
@@ -39,7 +39,7 @@ gdformat --version && gdlint --version
 
 Expected: versões 4.x impressas.
 
-- [ ] **Step 3: Baixar GUT**
+- [x] **Step 3: Baixar GUT**
 
 ```bash
 git clone --depth 1 https://github.com/bitwes/Gut.git /tmp/gut-checkout
@@ -55,7 +55,7 @@ Expected: caminho existe. (Cópia pro repo acontece na Task 1.)
 - Create: `addons/gut/` (cópia do checkout)
 - Test: `tests/test_smoke.gd`
 
-- [ ] **Step 1: Criar arquivos base**
+- [x] **Step 1: Criar arquivos base**
 
 `project.godot`:
 ```ini
@@ -87,7 +87,7 @@ max-line-length: 120
 cp -r /tmp/gut-checkout/addons /home/odin/games/burn-rate/
 ```
 
-- [ ] **Step 2: Escrever teste smoke que falha**
+- [x] **Step 2: Escrever teste smoke que falha**
 
 `tests/test_smoke.gd`:
 ```gdscript
@@ -98,7 +98,7 @@ func test_project_boots() -> void:
 	assert_true(true)
 ```
 
-- [ ] **Step 3: Importar projeto e rodar GUT headless**
+- [x] **Step 3: Importar projeto e rodar GUT headless**
 
 ```bash
 cd /home/odin/games/burn-rate
@@ -108,7 +108,7 @@ godot --headless -s addons/gut/gut_cmdln.gd
 
 Expected: `1 passed`, exit 0. Se `--import` reclamar de cache, rodar duas vezes.
 
-- [ ] **Step 4: Rodar o gate local**
+- [x] **Step 4: Rodar o gate local**
 
 ```bash
 gdformat --check tests && gdlint tests
@@ -116,7 +116,7 @@ gdformat --check tests && gdlint tests
 
 Expected: sem erros (addons/ fica fora do gate — é vendored).
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add project.godot .gitignore .gdlintrc .gutconfig.json tests addons
@@ -127,7 +127,7 @@ git commit -m "chore: scaffold godot project with gut and gdtoolkit config"
 
 **Files:** nenhum.
 
-- [ ] **Step 1: Descobrir nome da var do token Forgejo (sem dumpar valores)**
+- [x] **Step 1: Descobrir nome da var do token Forgejo (sem dumpar valores)**
 
 ```bash
 grep -oE '^[A-Za-z_]+' ~/.config/homelab/secrets
@@ -135,7 +135,7 @@ grep -oE '^[A-Za-z_]+' ~/.config/homelab/secrets
 
 Usar a variável de token admin do Forgejo listada (ex.: `FORGEJO_ADMIN_TOKEN`). NUNCA imprimir o valor.
 
-- [ ] **Step 2: Criar os repos**
+- [x] **Step 2: Criar os repos**
 
 ```bash
 . ~/.config/homelab/secrets
@@ -150,7 +150,7 @@ curl -sf -X POST "https://api.github.com/user/repos" \
 
 Expected: JSON com `"name":"burn-rate"` nas duas respostas.
 
-- [ ] **Step 3: Remotes e push (Forgejo é a autoridade)**
+- [x] **Step 3: Remotes e push (Forgejo é a autoridade)**
 
 ```bash
 cd /home/odin/games/burn-rate
@@ -166,7 +166,7 @@ Expected: push aceito nos dois. GitHub usa a chave `~/.ssh/id_ed25519_github` (a
 **Files:**
 - Create: `.forgejo/workflows/quality.yml`
 
-- [ ] **Step 1: Escrever o workflow**
+- [x] **Step 1: Escrever o workflow**
 
 ```yaml
 name: quality
@@ -192,7 +192,7 @@ jobs:
 
 Nota: `sim/` e `scripts/` ainda não existem — criar as pastas com `.gitkeep` agora ou ajustar o workflow quando existirem; escolha: criar já com `.gitkeep` e remover depois. Sem Docker (gate roda direto no host, sem o gotcha de chown do playbook — não há container root).
 
-- [ ] **Step 2: Validar localmente o mesmo comando numa cópia isolada**
+- [x] **Step 2: Validar localmente o mesmo comando numa cópia isolada**
 
 ```bash
 mkdir -p sim scripts && touch sim/.gitkeep scripts/.gitkeep
@@ -205,7 +205,7 @@ godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd
 
 Expected: tudo verde. Voltar pro repo real depois.
 
-- [ ] **Step 3: Commit + push e conferir o run no Forgejo**
+- [x] **Step 3: Commit + push e conferir o run no Forgejo**
 
 ```bash
 cd /home/odin/games/burn-rate
@@ -222,7 +222,7 @@ Expected: workflow `quality` verde na UI do Forgejo (`https://forgejo.diaslabs.c
 - Create: `sim/seeded_rng.gd`
 - Test: `tests/test_seeded_rng.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_seeded_rng.gd`:
 ```gdscript
@@ -244,7 +244,7 @@ func test_different_seeds_differ() -> void:
 	assert_ne(SeededRng.new(1).stream("world").randi(), SeededRng.new(2).stream("world").randi())
 ```
 
-- [ ] **Step 2: Rodar e ver falhar**
+- [x] **Step 2: Rodar e ver falhar**
 
 ```bash
 godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd -gselect=test_seeded_rng.gd
@@ -252,7 +252,7 @@ godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd -gselec
 
 Expected: FAIL (SeededRng não existe).
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/seeded_rng.gd`:
 ```gdscript
@@ -272,9 +272,9 @@ func stream(stream_name: String) -> RandomNumberGenerator:
 	return rng
 ```
 
-- [ ] **Step 4: Rodar e ver passar** — mesmo comando do Step 2. Expected: PASS.
+- [x] **Step 4: Rodar e ver passar** — mesmo comando do Step 2. Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/seeded_rng.gd tests/test_seeded_rng.gd
@@ -288,7 +288,7 @@ git commit -m "feat(sim): seeded rng with named deterministic streams"
 - Create: `sim/balance.gd`, `data/balance.json`
 - Test: `tests/test_balance.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_balance.gd`:
 ```gdscript
@@ -305,9 +305,9 @@ func test_loads_balance_json() -> void:
 	assert_gt(float(data["company"]["start_cash"]), 0.0)
 ```
 
-- [ ] **Step 2: Rodar e ver falhar** — `-gselect=test_balance.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar** — `-gselect=test_balance.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `data/balance.json`:
 ```json
@@ -360,9 +360,9 @@ static func load_data(path: String = "res://data/balance.json") -> Dictionary:
 	return JSON.parse_string(text)
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/balance.gd data/balance.json tests/test_balance.gd
@@ -375,7 +375,7 @@ git commit -m "feat(sim): balance coefficients in data file with loader"
 - Create: `sim/world.gd`
 - Test: `tests/test_world.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_world.gd`:
 ```gdscript
@@ -416,9 +416,9 @@ func test_values_stay_bounded_long_run() -> void:
 		assert_true(is_finite(s["cost_multiplier"]))
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_world.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_world.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/world.gd`:
 ```gdscript
@@ -466,9 +466,9 @@ func snapshot() -> Dictionary:
 	}
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Lint + commit**
+- [x] **Step 5: Lint + commit**
 
 ```bash
 gdformat sim tests && gdlint sim tests
@@ -482,7 +482,7 @@ git commit -m "feat(sim): world layer with macro cycles and derived modifiers"
 - Create: `sim/bubble.gd`
 - Test: `tests/test_bubble.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_bubble.gd`:
 ```gdscript
@@ -543,9 +543,9 @@ func test_high_quality_signal_is_tighter() -> void:
 	assert_lt(spread_high, spread_low)
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_bubble.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_bubble.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/bubble.gd`:
 ```gdscript
@@ -593,9 +593,9 @@ func is_active() -> bool:
 	return phase != Phase.RESOLVED
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/bubble.gd tests/test_bubble.gd
@@ -608,7 +608,7 @@ git commit -m "feat(sim): bubble lifecycle with hidden substance and noisy signa
 - Create: `sim/market.gd`
 - Test: `tests/test_market.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_market.gd`:
 ```gdscript
@@ -650,9 +650,9 @@ func test_bubble_hype_inflates_salaries() -> void:
 	assert_gt(state["market_salary_index"], 1.0)
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_market.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_market.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/market.gd`:
 ```gdscript
@@ -696,9 +696,9 @@ func tick(world_state: Dictionary, bubble: Bubble) -> Dictionary:
 	}
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/market.gd tests/test_market.gd
@@ -711,7 +711,7 @@ git commit -m "feat(sim): market layer with competitor archetypes and demand mod
 - Create: `sim/company.gd`
 - Test: `tests/test_company.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_company.gd`:
 ```gdscript
@@ -821,9 +821,9 @@ func test_emergency_debt_saves_when_funding_open() -> void:
 	assert_gt(c.debt, 0.0)
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_company.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_company.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/company.gd`:
 ```gdscript
@@ -965,9 +965,9 @@ func _check_survival(ctx: Dictionary) -> void:
 		alive = false
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS (9 testes).
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS (9 testes).
 
-- [ ] **Step 5: Lint + commit**
+- [x] **Step 5: Lint + commit**
 
 ```bash
 gdformat sim tests && gdlint sim tests
@@ -981,7 +981,7 @@ git commit -m "feat(sim): company layer with dre, people-product coupling and bu
 - Create: `sim/event_system.gd`
 - Test: `tests/test_event_system.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_event_system.gd`:
 ```gdscript
@@ -1052,9 +1052,9 @@ func test_effects_clamped_to_limits() -> void:
 	assert_eq(c.cash, cash_before - balance["event_limits"]["company.cash"])
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_event_system.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_event_system.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/event_system.gd`:
 ```gdscript
@@ -1143,9 +1143,9 @@ func _matches(conditions: Array, state: Dictionary) -> bool:
 	return true
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/event_system.gd tests/test_event_system.gd
@@ -1158,7 +1158,7 @@ git commit -m "feat(sim): event system with triggers, delayed effects and capped
 - Create: `data/events.json`, `sim/deck_loader.gd`
 - Test: `tests/test_deck.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_deck.gd`:
 ```gdscript
@@ -1183,9 +1183,9 @@ func test_deck_loads_and_is_well_formed() -> void:
 					assert_true(limits.has(eff["target"]), str(e["id"]) + " bad delayed target")
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_deck.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_deck.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar loader e dados**
+- [x] **Step 3: Implementar loader e dados**
 
 `sim/deck_loader.gd`:
 ```gdscript
@@ -1266,9 +1266,9 @@ static func load_deck(path: String = "res://data/events.json") -> Array:
 ]
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add sim/deck_loader.gd data/events.json tests/test_deck.gd
@@ -1281,7 +1281,7 @@ git commit -m "feat(content): fixed deck with 20 satirical events"
 - Create: `sim/simulation.gd`
 - Test: `tests/test_simulation.gd`
 
-- [ ] **Step 1: Teste falhando**
+- [x] **Step 1: Teste falhando**
 
 `tests/test_simulation.gd`:
 ```gdscript
@@ -1357,9 +1357,9 @@ func test_game_over_flag() -> void:
 	assert_true(sim.is_game_over())
 ```
 
-- [ ] **Step 2: Rodar e ver falhar.** `-gselect=test_simulation.gd`. Expected: FAIL.
+- [x] **Step 2: Rodar e ver falhar.** `-gselect=test_simulation.gd`. Expected: FAIL.
 
-- [ ] **Step 3: Implementar**
+- [x] **Step 3: Implementar**
 
 `sim/simulation.gd`:
 ```gdscript
@@ -1462,9 +1462,9 @@ func _update_bubble() -> void:
 		bubble = Bubble.new("Wave %d" % (bubble_history.size() + 1), balance, bubble_rng)
 ```
 
-- [ ] **Step 4: Rodar e ver passar.** Expected: PASS.
+- [x] **Step 4: Rodar e ver passar.** Expected: PASS.
 
-- [ ] **Step 5: Lint + commit**
+- [x] **Step 5: Lint + commit**
 
 ```bash
 gdformat sim tests && gdlint sim tests
@@ -1477,7 +1477,7 @@ git commit -m "feat(sim): turn orchestrator wiring layers, bubbles and events"
 **Files:**
 - Test: `tests/test_sanity.gd`
 
-- [ ] **Step 1: Escrever o harness (já como teste — não há implementação nova)**
+- [x] **Step 1: Escrever o harness (já como teste — não há implementação nova)**
 
 `tests/test_sanity.gd`:
 ```gdscript
@@ -1528,7 +1528,7 @@ func test_economy_survives_long_runs_without_exploding() -> void:
 	assert_true(survivals.min() < 400 or avg > 100.0, "nobody ever dies, economy has no teeth")
 ```
 
-- [ ] **Step 2: Rodar**
+- [x] **Step 2: Rodar**
 
 ```bash
 godot --headless -s addons/gut/gut_cmdln.gd -gselect=test_sanity.gd
@@ -1536,7 +1536,7 @@ godot --headless -s addons/gut/gut_cmdln.gd -gselect=test_sanity.gd
 
 Expected: PASS com a linha `average survival: ...` impressa. Se falhar por economia brutal/frouxa demais, ajustar SOMENTE `data/balance.json` (nunca código) até passar — anotar no commit quais coeficientes mudaram e por quê.
 
-- [ ] **Step 3: Suite inteira + lint**
+- [x] **Step 3: Suite inteira + lint**
 
 ```bash
 gdformat --check sim tests && gdlint sim tests
@@ -1545,7 +1545,7 @@ godot --headless -s addons/gut/gut_cmdln.gd
 
 Expected: todos os testes verdes.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add tests/test_sanity.gd data/balance.json
@@ -1557,7 +1557,7 @@ git commit -m "test(sim): long-run economic sanity harness across 20 seeds"
 **Files:**
 - Create: `scripts/playtest.gd`, `README.md`
 
-- [ ] **Step 1: Script de playtest headless**
+- [x] **Step 1: Script de playtest headless**
 
 `scripts/playtest.gd`:
 ```gdscript
@@ -1605,7 +1605,7 @@ func _print_turn(report: Dictionary, sim: Simulation) -> void:
 	print(line)
 ```
 
-- [ ] **Step 2: Rodar o playtest e olhar a saída com olhos de designer**
+- [x] **Step 2: Rodar o playtest e olhar a saída com olhos de designer**
 
 ```bash
 godot --headless -s scripts/playtest.gd -- 42
@@ -1614,7 +1614,7 @@ godot --headless -s scripts/playtest.gd -- 7
 
 Expected: ~120 linhas de turno por seed (ou game over antes), com bolhas surgindo/resolvendo e eventos disparando. Sanity manual: números plausíveis, partidas diferentes entre seeds.
 
-- [ ] **Step 3: README**
+- [x] **Step 3: README**
 
 `README.md`:
 ```markdown
@@ -1633,7 +1633,7 @@ Requisitos: Godot 4.5+, gdtoolkit.
 - Playtest headless: `godot --headless -s scripts/playtest.gd -- <seed>`
 ```
 
-- [ ] **Step 4: Suite final + commit + push**
+- [x] **Step 4: Suite final + commit + push**
 
 ```bash
 gdformat --check sim tests scripts && gdlint sim tests scripts
