@@ -1,0 +1,19 @@
+name: quality
+on: [push, pull_request]
+
+jobs:
+  gate:
+    runs-on: host
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Lint
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          gdformat --check sim tests scripts
+          gdlint sim tests scripts
+      - name: Tests
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          godot --headless --import
+          godot --headless -s addons/gut/gut_cmdln.gd
